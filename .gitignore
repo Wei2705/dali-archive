@@ -1,0 +1,13 @@
+# Raw reference documents and source images (not needed for the webpage)
+raw_materials/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Local QR code preview (generated after deployment)
+dali-qrcode.png

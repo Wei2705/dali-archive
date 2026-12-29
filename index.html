@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大理志 · DALI ARCHIVE — 苍山洱海与东方建筑风物</title>
+    <meta
+      name="description"
+      content="国家级文创美学风格的大理城市导览志：3D 大理文庙横版建筑群、昼夜晨昏光影切换、屏风折页景点、窗棂揭幕风物食志、南诏墨线年表与四季色谱。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Zhi+Mang+Xing&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- 极微弱宣纸纸纹叠层（纯 SVG Data URI，零网络消耗） -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- 整页两侧极淡描金螺钿流云暗纹（随滚动克制视差相伴） -->
+    <div class="page-luodian-layer" aria-hidden="true">
+      <img id="luodian-float-left" class="page-luodian page-luodian-left" src="./assets/ornament-luodian-2.png" alt="" />
+      <img id="luodian-float-right" class="page-luodian page-luodian-right" src="./assets/ornament-luodian-3.png" alt="" />
+    </div>
+
+    <!-- 顶部透明细横线导览栏（大印章精准居中压在左侧书脊上方 + 居中扩散索引） -->
+    <header class="topbar" role="banner">
+      <a class="topbar-left" href="#hero" aria-label="返回大理志首页">
+        <span class="topbar-seal-slot">
+          <img class="seal-mark-img seal-mark-header" src="./assets/seal-dali-bold.png" alt="大理朱砂印章" width="44" height="44" />
+        </span>
+      </a>
+
+      <!-- 居中向两侧扩散的简约板块索引 -->
+      <nav class="index-bar" aria-label="页面板块索引">
+        <div id="index-bar-list" class="index-bar-list"></div>
+        <div id="index-cursor" class="index-cursor" aria-hidden="true"></div>
+      </nav>
+    </header>
+
+    <main class="slides-viewport" aria-label="大理志横向切屏主舞台">
+      <div id="slides-track" class="slides-track">
+      <!-- ==================== 00 首页 · 横版 3D 建筑主屏 ==================== -->
+      <section id="hero" class="hero slide-panel" data-slide="0" aria-label="大理文庙 3D 横版主景">
+        <!-- 横版通栏 2.5D 建筑画布 -->
+        <div class="hero-stage">
+          <canvas id="dali-canvas" aria-label="可交互视差的大理文庙横版建筑群与蓝花楹场景"></canvas>
+          <div class="hero-vignette" aria-hidden="true"></div>
+          <button
+            id="btn-theme-toggle"
+            class="hero-theme-icon-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="切换昼夜晨昏光影"
+            title="切换昼夜"
+          >
+            <span class="theme-icon" aria-hidden="true">◐</span>
+          </button>
+        </div>
+
+        <!-- 首页无框水墨艺术大字「大理」（左）+ 竖版诗文题字（右） -->
+        <div class="hero-editorial">
+          <div class="hero-ink-composition">
+            <h1 class="hero-ink-heading">
+              <img
+                class="hero-ink-art"
+                src="./assets/hero-dali-ink.png"
+                alt="大理"
+                width="800"
+                height="480"
+              />
+            </h1>
+            <div class="hero-poem-vertical" aria-label="大理文庙题记">
+              <p>苍山为屏，洱海为镜。</p>
+              <p>青瓦飞檐与白族重彩斗拱，</p>
+              <p>在暮春蓝花楹下舒展成一幅横卷，</p>
+              <p>晨昏之间，古建与山风皆入留白。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 01 景 · 风物（玉简折屏 + 动态虚化压暗背景） ==================== -->
+      <section id="scenery" class="section slide-panel" data-slide="1" aria-labelledby="sec-scenery-title">
+        <div class="scenery-ambient-bg" aria-hidden="true">
+          <div id="scenery-bg-a" class="scenery-bg-layer is-active"></div>
+          <div id="scenery-bg-b" class="scenery-bg-layer"></div>
+          <div class="scenery-ambient-dim"></div>
+        </div>
+        <div class="section-head">
+          <div class="section-head-inner">
+            <h2 id="sec-scenery-title" class="section-title">景 · 苍洱风物折屏</h2>
+            <p class="section-sub">点击任意屏风条目，展开大理最具代表性的六处空间坐标与营造细节。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div id="scenery-accordion" class="folding-screen" role="tablist" aria-label="大理景点折屏"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 02 食 · 烟火（五味竖版交错拼接画卷） ==================== -->
+      <section id="cuisine" class="section slide-panel" data-slide="2" aria-labelledby="sec-cuisine-title">
+        <img class="section-ornament ornament-top-right" src="./assets/ornament-luodian-1.png" alt="" aria-hidden="true" />
+        <div class="section-head">
+          <div class="section-head-inner">
+            <h2 id="sec-cuisine-title" class="section-title">食 · 白族烟火手账</h2>
+            <p class="section-sub">五味同卷，错落成章；无需点选切换，一屏尽览大理最具烟火气的五道在地风物。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div id="cuisine-collage" class="cuisine-collage" aria-label="大理五道在地美食竖版拼接"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 03 史 · 南诏（曲折墨韵历史进程路线） ==================== -->
+      <section id="history" class="section slide-panel" data-slide="3" aria-labelledby="sec-history-title">
+        <div class="section-head">
+          <div class="section-head-inner">
+            <h2 id="sec-history-title" class="section-title">史 · 南诏至大理</h2>
+            <button id="btn-replay-history" class="hairline-btn history-replay-btn" type="button" title="重演历史墨道">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>重演</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div id="history-timeline" class="ink-journey" aria-label="大理历史演进曲折路线"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 04 人 · 匠心（屏内 01–04 独立剪纸切页展台） ==================== -->
+      <section id="craft" class="section slide-panel" data-slide="4" aria-labelledby="sec-craft-title">
+        <img class="section-ornament ornament-bottom-right" src="./assets/ornament-luodian-3.png" alt="" aria-hidden="true" />
+        <div class="section-head">
+          <div class="section-head-inner">
+            <h2 id="sec-craft-title" class="section-title">人 · 匠心与慢生活</h2>
+            <p class="section-sub">手工温度</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="craft-stage-shell">
+            <div id="craft-stage" class="craft-stage" aria-live="polite"></div>
+            <div id="craft-switcher" class="craft-switcher" role="tablist" aria-label="匠心条目切换"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 05 游 · 五日慢行手帖 + 卷尾落款 ==================== -->
+      <section id="itinerary" class="section slide-panel" data-slide="5" aria-labelledby="sec-itinerary-title">
+        <img class="section-ornament ornament-top-left" src="./assets/ornament-luodian-2.png" alt="" aria-hidden="true" />
+        <div class="section-head">
+          <div class="section-head-inner">
+            <h2 id="sec-itinerary-title" class="section-title">游 · 五日慢行手帖</h2>
+            <p class="section-sub">旅行不是赶路，是把一天过成两天的耐心。先走西岸古城与苍山，再赴东岸双廊看云落。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="itinerary-map-layout">
+            <div class="itinerary-map-wrap">
+              <div id="itinerary-map" class="itinerary-map" aria-label="大理当日旅行路线真实导航地图"></div>
+              <div id="itinerary-map-badge" class="itinerary-map-badge" aria-live="polite"></div>
+            </div>
+            <div class="itinerary-side">
+              <div id="itinerary-detail" class="itinerary-detail" aria-live="polite"></div>
+              <div class="itinerary-nav-bar">
+                <button id="itinerary-prev-day" class="hairline-btn itinerary-day-btn" type="button">← 上一日</button>
+                <span id="itinerary-day-progress" class="itinerary-day-progress mono">01 / 05</span>
+                <button id="itinerary-next-day" class="hairline-btn itinerary-day-btn is-primary" type="button">下一日 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 06 卷尾 · 苍山洱海诗意落款页（独立收尾屏） ==================== -->
+      <section id="epilogue" class="epilogue slide-panel" data-slide="6" aria-label="卷尾题记与落款">
+        <div class="epilogue-bg" aria-hidden="true"></div>
+        <div class="epilogue-scrim" aria-hidden="true"></div>
+
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+          <defs>
+            <filter id="ink-brush-text" x="-8%" y="-12%" width="116%" height="124%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.14 0.22" numOctaves="3" seed="19" result="roughNoise" />
+              <feDisplacementMap in="SourceGraphic" in2="roughNoise" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="5" result="dryGrain" />
+              <feColorMatrix
+                in="dryGrain"
+                type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0.84"
+                result="dryMask"
+              />
+              <feComposite in="roughened" in2="dryMask" operator="in" />
+            </filter>
+          </defs>
+        </svg>
+
+        <div class="epilogue-stage">
+          <blockquote class="epilogue-verse" aria-label="苍山不墨千秋画，洱海无弦万古琴。">
+            <div id="epilogue-poem-scroll" class="epilogue-poem-scroll" aria-hidden="true"></div>
+            <p class="epilogue-sub">读懂大理，不只是读懂一片风景，更是读懂人与自然、人与土地、人与人的关系。</p>
+          </blockquote>
+        </div>
+
+        <footer class="epilogue-footer">
+          <div class="epilogue-footer-inner">
+            <div class="footer-left">
+              <img class="seal-mark-img seal-mark-footer" src="./assets/seal-dali-bold.png" alt="大理朱砂印章" width="54" height="54" />
+              <div>
+                <p class="footer-title">大理城市文创导览志</p>
+                <p class="footer-sub">苍山十九峰 · 洱海十八溪</p>
+              </div>
+            </div>
+            <div class="footer-right">
+              <a href="#hero" class="text-link epilogue-back-link js-slide-link" data-slide-to="0">返回首屏 ←</a>
+            </div>
+          </div>
+        </footer>
+      </section>
+      </div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
